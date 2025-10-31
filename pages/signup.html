@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - منصة توثيق الشهادات</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- =====================================================
+         شريط التنقل العلوي (Header & Navigation)
+         ===================================================== -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">منصة التوثيق</div>
+            <ul>
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="../index.html#features">الميزات</a></li>
+                <li><a href="../index.html#how-it-works">كيف يعمل</a></li>
+                <li><a href="login.html" class="btn-login">تسجيل الدخول</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- =====================================================
+         قسم التسجيل (Sign Up Section)
+         ===================================================== -->
+    <section class="hero" style="padding: 3rem 2rem; min-height: auto;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">إنشاء حساب جديد</h1>
+        <p style="margin-bottom: 2rem;">انضم إلى منصة توثيق الشهادات وابدأ رحلتك نحو شهادات موثقة</p>
+    </section>
+
+    <!-- =====================================================
+         نموذج التسجيل (Sign Up Form)
+         ===================================================== -->
+    <div class="dashboard-container">
+        <div class="form-container" style="max-width: 600px;">
+            <div class="alert alert-info" style="margin-bottom: 2rem;">
+                <strong>ملاحظة:</strong> اختر نوع الحساب المناسب لك لكي نتمكن من تقديم أفضل الخدمات
+            </div>
+
+            <form id="signupForm">
+                <!-- اختيار نوع الحساب -->
+                <div class="form-group">
+                    <label>نوع الحساب</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                        <label class="checkbox-label" style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.3s ease;">
+                            <input type="radio" name="accountType" value="individual" required style="margin: 0 0 0.5rem 0;">
+                            <span style="text-align: center;">👤 فرد</span>
+                            <small style="color: #999; margin-top: 0.5rem;">حامل الشهادة</small>
+                        </label>
+                        <label class="checkbox-label" style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.3s ease;">
+                            <input type="radio" name="accountType" value="issuer" required style="margin: 0 0 0.5rem 0;">
+                            <span style="text-align: center;">🏫 جهة مانحة</span>
+                            <small style="color: #999; margin-top: 0.5rem;">جامعة/معهد</small>
+                        </label>
+                        <label class="checkbox-label" style="display: flex; flex-direction: column; align-items: center; padding: 1rem; border: 2px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.3s ease;">
+                            <input type="radio" name="accountType" value="verifier" required style="margin: 0 0 0.5rem 0;">
+                            <span style="text-align: center;">🔍 جهة طالبة</span>
+                            <small style="color: #999; margin-top: 0.5rem;">شركة/مؤسسة</small>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- البيانات الشخصية -->
+                <h3 style="color: var(--primary-color); margin-top: 2rem; margin-bottom: 1rem;">البيانات الشخصية</h3>
+
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="أدخل اسمك الكامل" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+966 50 123 4567" required>
+                </div>
+
+                <!-- بيانات إضافية للجهات المانحة -->
+                <div id="issuerFields" style="display: none;">
+                    <h3 style="color: var(--primary-color); margin-top: 2rem; margin-bottom: 1rem;">بيانات الجهة المانحة</h3>
+
+                    <div class="form-group">
+                        <label for="organizationName">اسم الجهة/الجامعة</label>
+                        <input type="text" id="organizationName" name="organizationName" placeholder="اسم الجهة المانحة">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="organizationEmail">البريد الإلكتروني للجهة</label>
+                        <input type="email" id="organizationEmail" name="organizationEmail" placeholder="info@organization.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registrationNumber">رقم التسجيل/الترخيص</label>
+                        <input type="text" id="registrationNumber" name="registrationNumber" placeholder="رقم التسجيل الرسمي">
+                    </div>
+                </div>
+
+                <!-- بيانات إضافية للجهات الطالبة -->
+                <div id="verifierFields" style="display: none;">
+                    <h3 style="color: var(--primary-color); margin-top: 2rem; margin-bottom: 1rem;">بيانات الشركة/المؤسسة</h3>
+
+                    <div class="form-group">
+                        <label for="companyName">اسم الشركة</label>
+                        <input type="text" id="companyName" name="companyName" placeholder="اسم الشركة">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyEmail">البريد الإلكتروني للشركة</label>
+                        <input type="email" id="companyEmail" name="companyEmail" placeholder="hr@company.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companySize">حجم الشركة</label>
+                        <select id="companySize" name="companySize">
+                            <option value="">-- اختر حجم الشركة --</option>
+                            <option value="startup">شركة ناشئة (1-50)</option>
+                            <option value="small">شركة صغيرة (51-200)</option>
+                            <option value="medium">شركة متوسطة (201-1000)</option>
+                            <option value="large">شركة كبيرة (1000+)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- كلمة المرور -->
+                <h3 style="color: var(--primary-color); margin-top: 2rem; margin-bottom: 1rem;">بيانات الأمان</h3>
+
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" name="password" placeholder="أدخل كلمة مرور قوية" required>
+                    <small style="color: #999; margin-top: 0.5rem; display: block;">يجب أن تحتوي على 8 أحرف على الأقل وتشمل أحرف وأرقام</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">تأكيد كلمة المرور</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                </div>
+
+                <!-- الشروط والأحكام -->
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        أوافق على <a href="#" style="color: var(--secondary-color);">شروط الاستخدام</a> و <a href="#" style="color: var(--secondary-color);">سياسة الخصوصية</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">إنشاء حساب</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.5rem; color: #666;">
+                هل لديك حساب بالفعل؟ <a href="login.html" style="color: var(--secondary-color); text-decoration: none; font-weight: 600;">تسجيل الدخول</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         التذييل (Footer)
+         ===================================================== -->
+    <footer style="margin-top: 5rem;">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>عن المنصة</h4>
+                <p>منصة توثيق الشهادات هي منصة آمنة وموثوقة تستخدم تقنية البلوك تشين.</p>
+            </div>
+            <div class="footer-section">
+                <h4>الروابط السريعة</h4>
+                <ul>
+                    <li><a href="../index.html">الرئيسية</a></li>
+                    <li><a href="../index.html#features">الميزات</a></li>
+                    <li><a href="login.html">تسجيل الدخول</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>السياسات</h4>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="mailto:info@certificate.com">البريد الإلكتروني</a></li>
+                    <li><a href="tel:+966123456789">الهاتف</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 منصة توثيق الشهادات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // التعامل مع تغيير نوع الحساب
+        const accountTypeInputs = document.querySelectorAll('input[name="accountType"]');
+        const issuerFields = document.getElementById('issuerFields');
+        const verifierFields = document.getElementById('verifierFields');
+
+        accountTypeInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                issuerFields.style.display = this.value === 'issuer' ? 'block' : 'none';
+                verifierFields.style.display = this.value === 'verifier' ? 'block' : 'none';
+            });
+        });
+
+        // التعامل مع إرسال النموذج
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // التحقق من تطابق كلمات المرور
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('كلمات المرور غير متطابقة!');
+                return;
+            }
+
+            // التحقق من قوة كلمة المرور
+            if (password.length < 8) {
+                alert('كلمة المرور يجب أن تكون 8 أحرف على الأقل!');
+                return;
+            }
+
+            // حفظ البيانات في localStorage
+            const formData = {
+                accountType: document.querySelector('input[name="accountType"]:checked').value,
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('userSignup', JSON.stringify(formData));
+
+            // إظهار رسالة نجاح
+            alert('تم إنشاء حسابك بنجاح! سيتم توجيهك إلى صفحة ربط المحفظة.');
+            
+            // إعادة التوجيه إلى صفحة ربط المحفظة
+            window.location.href = 'connect-wallet.html';
+        });
+    </script>
+</body>
+</html>

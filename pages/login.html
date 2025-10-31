@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - منصة توثيق الشهادات</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- =====================================================
+         شريط التنقل العلوي (Header & Navigation)
+         ===================================================== -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">منصة التوثيق</div>
+            <ul>
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="../index.html#features">الميزات</a></li>
+                <li><a href="../index.html#how-it-works">كيف يعمل</a></li>
+                <li><a href="signup.html" class="btn-login">إنشاء حساب</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- =====================================================
+         قسم تسجيل الدخول (Login Section)
+         ===================================================== -->
+    <section class="hero" style="padding: 3rem 2rem; min-height: auto;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">تسجيل الدخول</h1>
+        <p style="margin-bottom: 2rem;">رحباً بعودتك! سجل الدخول للوصول إلى حسابك</p>
+    </section>
+
+    <!-- =====================================================
+         نموذج تسجيل الدخول (Login Form)
+         ===================================================== -->
+    <div class="dashboard-container">
+        <div class="form-container" style="max-width: 500px;">
+            <!-- تسجيل الدخول التقليدي -->
+            <div id="traditionalLogin">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; text-align: center;">تسجيل الدخول بالبريد الإلكتروني</h3>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" required>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember" name="remember">
+                            تذكرني
+                        </label>
+                        <a href="#" style="color: var(--secondary-color); text-decoration: none; font-size: 0.9rem;">هل نسيت كلمة المرور؟</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">تسجيل الدخول</button>
+                </form>
+
+                <div style="text-align: center; margin: 2rem 0; position: relative;">
+                    <span style="background: white; padding: 0 1rem; color: #999;">أو</span>
+                    <hr style="position: absolute; top: 50%; width: 100%; border: none; border-top: 1px solid var(--border-color); z-index: -1;">
+                </div>
+            </div>
+
+            <!-- تسجيل الدخول عبر المحفظة -->
+            <div id="walletLogin" style="display: none;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; text-align: center;">تسجيل الدخول عبر المحفظة</h3>
+                <div class="alert alert-info" style="margin-bottom: 1.5rem;">
+                    <strong>ملاحظة:</strong> تسجيل الدخول عبر المحفظة الرقمية أسرع وأكثر أماناً
+                </div>
+                <button type="button" id="connectWalletBtn" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">🔗 ربط المحفظة</button>
+            </div>
+
+            <!-- زر التبديل بين طرق التسجيل -->
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <button type="button" id="toggleLoginMethod" class="btn btn-secondary" style="width: 100%;">تسجيل الدخول عبر المحفظة</button>
+            </div>
+
+            <p style="text-align: center; margin-top: 1.5rem; color: #666;">
+                ليس لديك حساب؟ <a href="signup.html" style="color: var(--secondary-color); text-decoration: none; font-weight: 600;">إنشاء حساب جديد</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         التذييل (Footer)
+         ===================================================== -->
+    <footer style="margin-top: 5rem;">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>عن المنصة</h4>
+                <p>منصة توثيق الشهادات هي منصة آمنة وموثوقة تستخدم تقنية البلوك تشين.</p>
+            </div>
+            <div class="footer-section">
+                <h4>الروابط السريعة</h4>
+                <ul>
+                    <li><a href="../index.html">الرئيسية</a></li>
+                    <li><a href="../index.html#features">الميزات</a></li>
+                    <li><a href="signup.html">إنشاء حساب</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>السياسات</h4>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="mailto:info@certificate.com">البريد الإلكتروني</a></li>
+                    <li><a href="tel:+966123456789">الهاتف</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 منصة توثيق الشهادات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // التبديل بين طرق التسجيل
+        const toggleBtn = document.getElementById('toggleLoginMethod');
+        const traditionalLogin = document.getElementById('traditionalLogin');
+        const walletLogin = document.getElementById('walletLogin');
+        let isWalletMode = false;
+
+        toggleBtn.addEventListener('click', function() {
+            isWalletMode = !isWalletMode;
+            
+            if (isWalletMode) {
+                traditionalLogin.style.display = 'none';
+                walletLogin.style.display = 'block';
+                toggleBtn.textContent = 'تسجيل الدخول بالبريد الإلكتروني';
+            } else {
+                traditionalLogin.style.display = 'block';
+                walletLogin.style.display = 'none';
+                toggleBtn.textContent = 'تسجيل الدخول عبر المحفظة';
+            }
+        });
+
+        // التعامل مع تسجيل الدخول التقليدي
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+
+            // حفظ بيانات تسجيل الدخول في localStorage
+            const loginData = {
+                email: email,
+                loginTime: new Date().toISOString(),
+                remember: remember
+            };
+
+            localStorage.setItem('userLogin', JSON.stringify(loginData));
+
+            // إظهار رسالة نجاح
+            alert('تم تسجيل الدخول بنجاح!');
+            
+            // إعادة التوجيه إلى لوحة التحكم
+            window.location.href = 'dashboard.html';
+        });
+
+        // التعامل مع ربط المحفظة
+        document.getElementById('connectWalletBtn').addEventListener('click', function() {
+            alert('سيتم ربط محفظتك الرقمية. تأكد من تثبيت MetaMask أو محفظة أخرى مدعومة.');
+            
+            // محاكاة ربط المحفظة
+            const walletData = {
+                walletAddress: '0x' + Math.random().toString(16).substr(2, 40),
+                connectedTime: new Date().toISOString()
+            };
+
+            localStorage.setItem('walletConnection', JSON.stringify(walletData));
+            
+            alert('تم ربط المحفظة بنجاح!');
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>

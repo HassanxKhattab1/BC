@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ربط المحفظة الرقمية - منصة توثيق الشهادات</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- =====================================================
+         شريط التنقل العلوي (Header & Navigation)
+         ===================================================== -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">منصة التوثيق</div>
+            <ul>
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="../index.html#features">الميزات</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- =====================================================
+         قسم ربط المحفظة (Connect Wallet Section)
+         ===================================================== -->
+    <section class="hero" style="padding: 3rem 2rem; min-height: auto;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">ربط محفظتك الرقمية</h1>
+        <p style="margin-bottom: 2rem;">ربط محفظتك لتأكيد هويتك الرقمية والتوقيع على المعاملات</p>
+    </section>
+
+    <!-- =====================================================
+         محتوى صفحة ربط المحفظة
+         ===================================================== -->
+    <div class="dashboard-container">
+        <!-- خطوات العملية -->
+        <div style="max-width: 800px; margin: 0 auto 3rem;">
+            <h2 class="section-title">خطوات ربط المحفظة</h2>
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="feature-card">
+                    <div class="feature-icon">1️⃣</div>
+                    <h3>اختر المحفظة</h3>
+                    <p>اختر المحفظة الرقمية التي تفضلها</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">2️⃣</div>
+                    <h3>الموافقة</h3>
+                    <p>وافق على الربط من خلال المحفظة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">3️⃣</div>
+                    <h3>التأكيد</h3>
+                    <p>سيتم تأكيد الربط فوراً</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم اختيار المحفظة -->
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 class="section-title">اختر محفظتك الرقمية</h2>
+            <div class="wallet-section" style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); margin: 0; padding: 3rem 2rem;">
+                <div class="wallet-options" style="max-width: 900px;">
+                    <div class="wallet-option" onclick="connectWallet('metamask')">
+                        <div class="wallet-icon">🦊</div>
+                        <p><strong>MetaMask</strong></p>
+                        <small>الأكثر استخداماً</small>
+                    </div>
+                    <div class="wallet-option" onclick="connectWallet('trustwallet')">
+                        <div class="wallet-icon">🛡️</div>
+                        <p><strong>Trust Wallet</strong></p>
+                        <small>آمنة وموثوقة</small>
+                    </div>
+                    <div class="wallet-option" onclick="connectWallet('walletconnect')">
+                        <div class="wallet-icon">📱</div>
+                        <p><strong>WalletConnect</strong></p>
+                        <small>متعددة المحافظ</small>
+                    </div>
+                    <div class="wallet-option" onclick="connectWallet('coinbase')">
+                        <div class="wallet-icon">💰</div>
+                        <p><strong>Coinbase Wallet</strong></p>
+                        <small>من Coinbase</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- معلومات إضافية -->
+        <div style="max-width: 800px; margin: 3rem auto;">
+            <div class="alert alert-info">
+                <strong>ما هي المحفظة الرقمية؟</strong>
+                <p style="margin-top: 0.5rem;">المحفظة الرقمية هي تطبيق يسمح لك بإدارة العملات الرقمية والتوقيع على المعاملات على البلوك تشين بشكل آمن.</p>
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>نصيحة أمان مهمة:</strong>
+                <p style="margin-top: 0.5rem;">لا تشارك كلمة المرور الخاصة بمحفظتك مع أحد. منصة التوثيق لن تطلب منك كلمة المرور أبداً.</p>
+            </div>
+
+            <h3 style="color: var(--primary-color); margin-top: 2rem;">الأسئلة الشائعة</h3>
+            <div style="background: white; border-radius: 8px; box-shadow: var(--shadow); overflow: hidden;">
+                <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-color);">
+                    <h4 style="color: var(--primary-color); margin: 0 0 0.5rem 0;">هل يمكنني استخدام أي محفظة؟</h4>
+                    <p style="margin: 0; color: #666;">نعم، نحن ندعم جميع المحافظ الرقمية الرئيسية والموثوقة.</p>
+                </div>
+                <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-color);">
+                    <h4 style="color: var(--primary-color); margin: 0 0 0.5rem 0;">هل عملية الربط آمنة؟</h4>
+                    <p style="margin: 0; color: #666;">نعم تماماً. نحن لا نحفظ بيانات محفظتك. الربط يتم مباشرة بين محفظتك والمنصة.</p>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h4 style="color: var(--primary-color); margin: 0 0 0.5rem 0;">ماذا لو لم يكن لدي محفظة؟</h4>
+                    <p style="margin: 0; color: #666;">يمكنك تحميل أي محفظة من المحافظ المدعومة أعلاه مجاناً وإنشاء حساب جديد.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- زر تخطي (للتطوير) -->
+        <div style="max-width: 800px; margin: 3rem auto; text-align: center;">
+            <p style="color: #999; margin-bottom: 1rem;">أو</p>
+            <a href="dashboard.html" class="btn btn-secondary" style="display: inline-block;">متابعة بدون ربط محفظة (للتطوير فقط)</a>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         التذييل (Footer)
+         ===================================================== -->
+    <footer style="margin-top: 5rem;">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>عن المنصة</h4>
+                <p>منصة توثيق الشهادات هي منصة آمنة وموثوقة تستخدم تقنية البلوك تشين.</p>
+            </div>
+            <div class="footer-section">
+                <h4>الروابط السريعة</h4>
+                <ul>
+                    <li><a href="../index.html">الرئيسية</a></li>
+                    <li><a href="../index.html#features">الميزات</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>السياسات</h4>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="mailto:info@certificate.com">البريد الإلكتروني</a></li>
+                    <li><a href="tel:+970523456789">الهاتف</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 منصة توثيق الشهادات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function connectWallet(walletType) {
+            const walletNames = {
+                'metamask': 'MetaMask',
+                'trustwallet': 'Trust Wallet',
+                'walletconnect': 'WalletConnect',
+                'coinbase': 'Coinbase Wallet'
+            };
+
+            alert(`جاري محاولة الربط مع ${walletNames[walletType]}...`);
+
+            // محاكاة ربط المحفظة
+            const walletData = {
+                walletType: walletType,
+                walletAddress: '0x' + Math.random().toString(16).substr(2, 40),
+                connectedTime: new Date().toISOString(),
+                network: 'Ethereum'
+            };
+
+            localStorage.setItem('walletConnection', JSON.stringify(walletData));
+
+            // إظهار رسالة نجاح
+            alert(`تم ربط محفظتك بنجاح!\nالعنوان: ${walletData.walletAddress}`);
+
+            // إعادة التوجيه إلى لوحة التحكم
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

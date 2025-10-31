@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - منصة توثيق الشهادات</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- =====================================================
+         شريط التنقل العلوي (Header & Navigation)
+         ===================================================== -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">منصة التوثيق</div>
+            <ul>
+                <li><a href="dashboard.html">لوحة التحكم</a></li>
+                <li><a href="#certificates">الشهادات</a></li>
+                <li><a href="#settings">الإعدادات</a></li>
+                <li><a href="#" onclick="logout();" class="btn-login" style="background-color: var(--danger-color);">تسجيل الخروج</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- =====================================================
+         رأس لوحة التحكم (Dashboard Header)
+         ===================================================== -->
+    <section class="dashboard-container">
+        <div class="dashboard-header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2>مرحباً بك في لوحة التحكم 👋</h2>
+                    <p id="userGreeting">جاري تحميل بيانات المستخدم...</p>
+                </div>
+                <div style="text-align: left; font-size: 3rem;">📊</div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             الإحصائيات السريعة (Quick Stats)
+             ===================================================== -->
+        <h3 style="color: var(--primary-color); margin: 2rem 0 1rem 0;">الإحصائيات السريعة</h3>
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h4>إجمالي الشهادات</h4>
+                <div class="stat-number" id="totalCerts">0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--success-color);">
+                <h4>شهادات موثقة</h4>
+                <div class="stat-number" id="verifiedCerts" style="color: var(--success-color);">0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--warning-color);">
+                <h4>قيد التوثيق</h4>
+                <div class="stat-number" id="pendingCerts" style="color: var(--warning-color);">0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--danger-color);">
+                <h4>مرفوضة</h4>
+                <div class="stat-number" id="rejectedCerts" style="color: var(--danger-color);">0</div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             قسم الشهادات (Certificates Section)
+             ===================================================== -->
+        <h3 id="certificates" style="color: var(--primary-color); margin: 3rem 0 1rem 0;">شهاداتي</h3>
+        
+        <div style="margin-bottom: 2rem;">
+            <a href="add-certificate.html" class="btn btn-primary">➕ إضافة شهادة جديدة</a>
+        </div>
+
+        <!-- شريط البحث والتصفية -->
+        <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: var(--shadow); margin-bottom: 2rem;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group" style="margin: 0;">
+                    <input type="text" id="searchCert" placeholder="ابحث عن شهادة..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 5px;">
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <select id="filterStatus" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 5px;">
+                        <option value="">جميع الحالات</option>
+                        <option value="new">جديدة</option>
+                        <option value="pending">قيد التوثيق</option>
+                        <option value="verified">موثقة</option>
+                        <option value="rejected">مرفوضة</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- شبكة الشهادات -->
+        <div id="certificatesContainer" class="certificates-grid">
+            <!-- سيتم ملء هذا القسم بواسطة JavaScript -->
+        </div>
+
+        <!-- رسالة عندما لا توجد شهادات -->
+        <div id="noCertificatesMessage" style="display: none; text-align: center; padding: 3rem; background: white; border-radius: 8px; box-shadow: var(--shadow);">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📄</div>
+            <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">لا توجد شهادات حالياً</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">ابدأ برفع شهادتك الأولى الآن</p>
+            <a href="add-certificate.html" class="btn btn-primary">إضافة شهادة جديدة</a>
+        </div>
+
+        <!-- =====================================================
+             سجل المعاملات (Transaction History)
+             ===================================================== -->
+        <h3 style="color: var(--primary-color); margin: 3rem 0 1rem 0;">سجل المعاملات</h3>
+        <div class="table-container">
+            <table id="transactionTable">
+                <thead>
+                    <tr>
+                        <th>التاريخ</th>
+                        <th>نوع المعاملة</th>
+                        <th>الوصف</th>
+                        <th>الحالة</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionBody">
+                    <!-- سيتم ملء هذا القسم بواسطة JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         التذييل (Footer)
+         ===================================================== -->
+    <footer style="margin-top: 5rem;">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>عن المنصة</h4>
+                <p>منصة توثيق الشهادات هي منصة آمنة وموثوقة تستخدم تقنية البلوك تشين.</p>
+            </div>
+            <div class="footer-section">
+                <h4>الروابط السريعة</h4>
+                <ul>
+                    <li><a href="../index.html">الرئيسية</a></li>
+                    <li><a href="../index.html#features">الميزات</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>السياسات</h4>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="mailto:info@certificate.com">البريد الإلكتروني</a></li>
+                    <li><a href="tel:+966123456789">الهاتف</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 منصة توثيق الشهادات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // بيانات تجريبية للشهادات
+        const mockCertificates = [
+            {
+                id: 1,
+                name: 'شهادة البكالوريوس في علوم الحاسب',
+                issuer: 'جامعة الملك سعود',
+                date: '2023-06-15',
+                status: 'verified',
+                hash: '0x1a2b3c4d5e6f7g8h9i0j'
+            },
+            {
+                id: 2,
+                name: 'شهادة الماجستير في الذكاء الاصطناعي',
+                issuer: 'جامعة الملك عبدالعزيز',
+                date: '2024-01-10',
+                status: 'pending',
+                hash: '0x2b3c4d5e6f7g8h9i0j1k'
+            },
+            {
+                id: 3,
+                name: 'شهادة دورة تطوير الويب',
+                issuer: 'أكاديمية البرمجة',
+                date: '2024-03-20',
+                status: 'verified',
+                hash: '0x3c4d5e6f7g8h9i0j1k2l'
+            },
+            {
+                id: 4,
+                name: 'شهادة الأمن السيبراني',
+                issuer: 'معهد الأمن المعلوماتي',
+                date: '2024-02-14',
+                status: 'rejected',
+                hash: '0x4d5e6f7g8h9i0j1k2l3m'
+            }
+        ];
+
+        // بيانات تجريبية للمعاملات
+        const mockTransactions = [
+            {
+                date: '2024-03-20',
+                type: 'رفع شهادة',
+                description: 'تم رفع شهادة دورة تطوير الويب',
+                status: 'verified',
+                hash: '0x3c4d5e6f7g8h9i0j1k2l'
+            },
+            {
+                date: '2024-03-15',
+                type: 'طلب توثيق',
+                description: 'تم إرسال طلب توثيق للجامعة',
+                status: 'pending',
+                hash: '0x2b3c4d5e6f7g8h9i0j1k'
+            },
+            {
+                date: '2024-03-10',
+                type: 'توثيق شهادة',
+                description: 'تم توثيق شهادة البكالوريوس',
+                status: 'verified',
+                hash: '0x1a2b3c4d5e6f7g8h9i0j'
+            }
+        ];
+
+        // تحميل بيانات المستخدم
+        function loadUserData() {
+            const userSignup = JSON.parse(localStorage.getItem('userSignup') || '{}');
+            const userName = userSignup.fullName || 'مستخدم';
+            document.getElementById('userGreeting').textContent = `مرحباً ${userName}، أهلاً بعودتك!`;
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            const total = mockCertificates.length;
+            const verified = mockCertificates.filter(c => c.status === 'verified').length;
+            const pending = mockCertificates.filter(c => c.status === 'pending').length;
+            const rejected = mockCertificates.filter(c => c.status === 'rejected').length;
+
+            document.getElementById('totalCerts').textContent = total;
+            document.getElementById('verifiedCerts').textContent = verified;
+            document.getElementById('pendingCerts').textContent = pending;
+            document.getElementById('rejectedCerts').textContent = rejected;
+        }
+
+        // عرض الشهادات
+        function displayCertificates(certificates = mockCertificates) {
+            const container = document.getElementById('certificatesContainer');
+            const noMessage = document.getElementById('noCertificatesMessage');
+
+            if (certificates.length === 0) {
+                container.style.display = 'none';
+                noMessage.style.display = 'block';
+                return;
+            }
+
+            container.style.display = 'grid';
+            noMessage.style.display = 'none';
+
+            container.innerHTML = certificates.map(cert => `
+                <div class="certificate-card">
+                    <div class="certificate-header">
+                        <h3>${cert.name}</h3>
+                        <div class="certificate-issuer">${cert.issuer}</div>
+                    </div>
+                    <div class="certificate-body">
+                        <div class="certificate-info">
+                            <div class="certificate-info-item">
+                                <div class="certificate-info-label">تاريخ الإصدار</div>
+                                <div class="certificate-info-value">${new Date(cert.date).toLocaleDateString('ar-SA')}</div>
+                            </div>
+                            <div class="certificate-info-item">
+                                <div class="certificate-info-label">الحالة</div>
+                                <div style="margin-top: 0.3rem;">
+                                    <span class="status-badge ${
+                                        cert.status === 'verified' ? 'status-verified' :
+                                        cert.status === 'pending' ? 'status-pending' :
+                                        'status-rejected'
+                                    }">
+                                        ${
+                                            cert.status === 'verified' ? '✓ موثقة' :
+                                            cert.status === 'pending' ? '⏳ قيد التوثيق' :
+                                            '✗ مرفوضة'
+                                        }
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 0.75rem; border-radius: 5px; margin-bottom: 1rem;">
+                            <div class="certificate-info-label">معرّف البلوك تشين</div>
+                            <div style="font-family: monospace; font-size: 0.85rem; color: var(--secondary-color); word-break: break-all;">${cert.hash}</div>
+                        </div>
+                        <div class="certificate-actions">
+                            <button class="btn-view" onclick="viewCertificate(${cert.id})">عرض التفاصيل</button>
+                            <button class="btn-delete" onclick="deleteCertificate(${cert.id})">حذف</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // عرض المعاملات
+        function displayTransactions() {
+            const tbody = document.getElementById('transactionBody');
+            tbody.innerHTML = mockTransactions.map(trans => `
+                <tr>
+                    <td>${new Date(trans.date).toLocaleDateString('ar-SA')}</td>
+                    <td>${trans.type}</td>
+                    <td>${trans.description}</td>
+                    <td>
+                        <span class="status-badge ${
+                            trans.status === 'verified' ? 'status-verified' :
+                            'status-pending'
+                        }">
+                            ${trans.status === 'verified' ? '✓ مكتمل' : '⏳ قيد المعالجة'}
+                        </span>
+                    </td>
+                    <td><small style="color: var(--secondary-color); font-family: monospace;">${trans.hash.substring(0, 10)}...</small></td>
+                </tr>
+            `).join('');
+        }
+
+        // البحث والتصفية
+        document.getElementById('searchCert').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const statusFilter = document.getElementById('filterStatus').value;
+
+            const filtered = mockCertificates.filter(cert => {
+                const matchesSearch = cert.name.toLowerCase().includes(searchTerm) || 
+                                    cert.issuer.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || cert.status === statusFilter;
+                return matchesSearch && matchesStatus;
+            });
+
+            displayCertificates(filtered);
+        });
+
+        document.getElementById('filterStatus').addEventListener('change', function() {
+            const searchTerm = document.getElementById('searchCert').value.toLowerCase();
+            const statusFilter = this.value;
+
+            const filtered = mockCertificates.filter(cert => {
+                const matchesSearch = cert.name.toLowerCase().includes(searchTerm) || 
+                                    cert.issuer.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || cert.status === statusFilter;
+                return matchesSearch && matchesStatus;
+            });
+
+            displayCertificates(filtered);
+        });
+
+        // وظائف إضافية
+        function viewCertificate(id) {
+            alert(`سيتم عرض تفاصيل الشهادة رقم ${id}`);
+        }
+
+        function deleteCertificate(id) {
+            if (confirm('هل أنت متأكد من حذف هذه الشهادة؟')) {
+                const index = mockCertificates.findIndex(c => c.id === id);
+                if (index > -1) {
+                    mockCertificates.splice(index, 1);
+                    displayCertificates();
+                    updateStats();
+                    alert('تم حذف الشهادة بنجاح');
+                }
+            }
+        }
+
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                localStorage.removeItem('userLogin');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // تحميل البيانات عند فتح الصفحة
+        window.addEventListener('load', function() {
+            loadUserData();
+            updateStats();
+            displayCertificates();
+            displayTransactions();
+        });
+    </script>
+</body>
+</html>

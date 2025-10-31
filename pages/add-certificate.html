@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة شهادة جديدة - منصة توثيق الشهادات</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- =====================================================
+         شريط التنقل العلوي (Header & Navigation)
+         ===================================================== -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">منصة التوثيق</div>
+            <ul>
+                <li><a href="dashboard.html">لوحة التحكم</a></li>
+                <li><a href="dashboard.html#certificates">الشهادات</a></li>
+                <li><a href="#" onclick="logout();" class="btn-login" style="background-color: var(--danger-color);">تسجيل الخروج</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- =====================================================
+         رأس الصفحة (Page Header)
+         ===================================================== -->
+    <section class="hero" style="padding: 3rem 2rem; min-height: auto;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">إضافة شهادة جديدة</h1>
+        <p style="margin-bottom: 2rem;">قم برفع شهادتك وبدء عملية التوثيق</p>
+    </section>
+
+    <!-- =====================================================
+         نموذج إضافة الشهادة (Add Certificate Form)
+         ===================================================== -->
+    <div class="dashboard-container">
+        <div class="form-container" style="max-width: 700px;">
+            <div class="alert alert-info" style="margin-bottom: 2rem;">
+                <strong>ملاحظة:</strong> تأكد من أن جميع البيانات صحيحة قبل الإرسال. سيتم إرسال طلب التوثيق إلى الجهة المانحة للشهادة.
+            </div>
+
+            <form id="addCertificateForm">
+                <!-- بيانات الشهادة -->
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">بيانات الشهادة</h3>
+
+                <div class="form-group">
+                    <label for="certName">اسم الشهادة</label>
+                    <input type="text" id="certName" name="certName" placeholder="مثال: شهادة البكالوريوس في علوم الحاسب" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="issuer">الجهة المانحة</label>
+                    <select id="issuer" name="issuer" required>
+                        <option value="">-- اختر الجهة المانحة --</option>
+                        <option value="ksu">جامعة الملك سعود</option>
+                        <option value="kau">جامعة الملك عبدالعزيز</option>
+                        <option value="kfupm">جامعة الملك فهد للبترول والمعادن</option>
+                        <option value="pnu">جامعة الأميرة نورة</option>
+                        <option value="imamu">جامعة الإمام محمد بن سعود</option>
+                        <option value="other">أخرى</option>
+                    </select>
+                </div>
+
+                <div id="otherIssuerField" style="display: none;">
+                    <div class="form-group">
+                        <label for="otherIssuerName">اسم الجهة الأخرى</label>
+                        <input type="text" id="otherIssuerName" name="otherIssuerName" placeholder="أدخل اسم الجهة المانحة">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="issueDate">تاريخ الإصدار</label>
+                        <input type="date" id="issueDate" name="issueDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiryDate">تاريخ الانتهاء (إن وجد)</label>
+                        <input type="date" id="expiryDate" name="expiryDate">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="certNumber">رقم الشهادة (إن وجد)</label>
+                    <input type="text" id="certNumber" name="certNumber" placeholder="رقم الشهادة الرسمي">
+                </div>
+
+                <!-- بيانات إضافية -->
+                <h3 style="color: var(--primary-color); margin: 2rem 0 1.5rem 0;">بيانات إضافية</h3>
+
+                <div class="form-group">
+                    <label for="description">وصف الشهادة</label>
+                    <textarea id="description" name="description" placeholder="أضف وصفاً تفصيلياً عن الشهادة (اختياري)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">التخصص (إن وجد)</label>
+                    <input type="text" id="specialization" name="specialization" placeholder="مثال: هندسة البرمجيات">
+                </div>
+
+                <div class="form-group">
+                    <label for="grade">التقدير (إن وجد)</label>
+                    <select id="grade" name="grade">
+                        <option value="">-- اختر التقدير --</option>
+                        <option value="excellent">ممتاز</option>
+                        <option value="very-good">جيد جداً</option>
+                        <option value="good">جيد</option>
+                        <option value="pass">مقبول</option>
+                        <option value="not-specified">غير محدد</option>
+                    </select>
+                </div>
+
+                <!-- رفع الملف -->
+                <h3 style="color: var(--primary-color); margin: 2rem 0 1.5rem 0;">رفع نسخة من الشهادة</h3>
+
+                <div class="form-group">
+                    <label for="certFile">ملف الشهادة (PDF, JPG, PNG)</label>
+                    <div style="border: 2px dashed var(--secondary-color); border-radius: 8px; padding: 2rem; text-align: center; cursor: pointer; transition: all 0.3s ease;" id="dropZone">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📄</div>
+                        <p style="margin: 0; color: var(--primary-color); font-weight: 600;">اسحب الملف هنا أو اضغط للاختيار</p>
+                        <small style="color: #999; margin-top: 0.5rem; display: block;">الحد الأقصى لحجم الملف: 10 MB</small>
+                        <input type="file" id="certFile" name="certFile" accept=".pdf,.jpg,.jpeg,.png" style="display: none;" required>
+                    </div>
+                    <div id="fileInfo" style="margin-top: 1rem; display: none; padding: 1rem; background: #d4edda; border-radius: 5px; color: #155724;">
+                        <strong>✓ تم اختيار الملف:</strong> <span id="fileName"></span>
+                    </div>
+                </div>
+
+                <!-- الموافقة على الشروط -->
+                <div class="form-group" style="margin-top: 2rem;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="confirmData" name="confirmData" required>
+                        أؤكد أن جميع البيانات المدخلة صحيحة وأن الشهادة حقيقية
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                        أوافق على <a href="#" style="color: var(--secondary-color);">شروط الاستخدام</a> و <a href="#" style="color: var(--secondary-color);">سياسة الخصوصية</a>
+                    </label>
+                </div>
+
+                <!-- أزرار الإجراء -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
+                    <button type="reset" class="btn btn-secondary" style="width: 100%;">إعادة تعيين</button>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">رفع الشهادة</button>
+                </div>
+
+                <a href="dashboard.html" style="display: block; text-align: center; margin-top: 1rem; color: var(--secondary-color); text-decoration: none;">العودة إلى لوحة التحكم</a>
+            </form>
+        </div>
+
+        <!-- معلومات إضافية -->
+        <div style="max-width: 700px; margin: 3rem auto;">
+            <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">نصائح مهمة</h3>
+            <div class="alert alert-info">
+                <strong>جودة الملف:</strong>
+                <p style="margin-top: 0.5rem;">تأكد من أن الملف واضح وقابل للقراءة. الملفات غير الواضحة قد يتم رفضها.</p>
+            </div>
+            <div class="alert alert-warning">
+                <strong>البيانات الشخصية:</strong>
+                <p style="margin-top: 0.5rem;">تأكد من إدخال البيانات بشكل صحيح. البيانات الخاطئة قد تؤدي إلى رفض الطلب.</p>
+            </div>
+            <div class="alert alert-success">
+                <strong>وقت المعالجة:</strong>
+                <p style="margin-top: 0.5rem;">عادة ما يتم معالجة طلبات التوثيق خلال 3-5 أيام عمل.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         التذييل (Footer)
+         ===================================================== -->
+    <footer style="margin-top: 5rem;">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>عن المنصة</h4>
+                <p>منصة توثيق الشهادات هي منصة آمنة وموثوقة تستخدم تقنية البلوك تشين.</p>
+            </div>
+            <div class="footer-section">
+                <h4>الروابط السريعة</h4>
+                <ul>
+                    <li><a href="../index.html">الرئيسية</a></li>
+                    <li><a href="dashboard.html">لوحة التحكم</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>السياسات</h4>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="mailto:info@certificate.com">البريد الإلكتروني</a></li>
+                    <li><a href="tel:+966123456789">الهاتف</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 منصة توثيق الشهادات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // التعامل مع اختيار جهة أخرى
+        document.getElementById('issuer').addEventListener('change', function() {
+            const otherField = document.getElementById('otherIssuerField');
+            if (this.value === 'other') {
+                otherField.style.display = 'block';
+                document.getElementById('otherIssuerName').required = true;
+            } else {
+                otherField.style.display = 'none';
+                document.getElementById('otherIssuerName').required = false;
+            }
+        });
+
+        // التعامل مع رفع الملف
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('certFile');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+
+        // منع السلوك الافتراضي للسحب والإفلات
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        // تأثيرات بصرية للسحب والإفلات
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.style.backgroundColor = '#e8f4f8';
+                dropZone.style.borderColor = '#00a8e8';
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.style.backgroundColor = 'transparent';
+                dropZone.style.borderColor = 'var(--secondary-color)';
+            }, false);
+        });
+
+        // التعامل مع الملفات المسحوبة
+        dropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            fileInput.files = files;
+            handleFileSelect();
+        }, false);
+
+        // التعامل مع اختيار الملف من النافذة
+        dropZone.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', handleFileSelect);
+
+        function handleFileSelect() {
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                
+                // التحقق من حجم الملف
+                const maxSize = 10 * 1024 * 1024; // 10 MB
+                if (file.size > maxSize) {
+                    alert('حجم الملف كبير جداً. الحد الأقصى هو 10 MB');
+                    fileInput.value = '';
+                    fileInfo.style.display = 'none';
+                    return;
+                }
+
+                // التحقق من نوع الملف
+                const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/jpg'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('نوع الملف غير مدعوم. الملفات المدعومة: PDF, JPG, PNG');
+                    fileInput.value = '';
+                    fileInfo.style.display = 'none';
+                    return;
+                }
+
+                // عرض معلومات الملف
+                fileName.textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
+                fileInfo.style.display = 'block';
+            }
+        }
+
+        // التعامل مع إرسال النموذج
+        document.getElementById('addCertificateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // التحقق من تاريخ الانتهاء
+            const issueDate = new Date(document.getElementById('issueDate').value);
+            const expiryDate = document.getElementById('expiryDate').value ? new Date(document.getElementById('expiryDate').value) : null;
+
+            if (expiryDate && expiryDate < issueDate) {
+                alert('تاريخ الانتهاء يجب أن يكون بعد تاريخ الإصدار');
+                return;
+            }
+
+            // جمع البيانات
+            const formData = {
+                certName: document.getElementById('certName').value,
+                issuer: document.getElementById('issuer').value === 'other' ? 
+                        document.getElementById('otherIssuerName').value : 
+                        document.getElementById('issuer').value,
+                issueDate: document.getElementById('issueDate').value,
+                expiryDate: document.getElementById('expiryDate').value,
+                certNumber: document.getElementById('certNumber').value,
+                description: document.getElementById('description').value,
+                specialization: document.getElementById('specialization').value,
+                grade: document.getElementById('grade').value,
+                fileName: fileInput.files[0].name,
+                uploadTime: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            // حفظ البيانات في localStorage
+            let certificates = JSON.parse(localStorage.getItem('certificates') || '[]');
+            certificates.push(formData);
+            localStorage.setItem('certificates', JSON.stringify(certificates));
+
+            // إظهار رسالة نجاح
+            alert('تم رفع الشهادة بنجاح! سيتم إرسال طلب التوثيق إلى الجهة المانحة.');
+            
+            // إعادة التوجيه إلى لوحة التحكم
+            window.location.href = 'dashboard.html';
+        });
+
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                localStorage.removeItem('userLogin');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحقق من الشهادات - منصة توثيق الشهادات</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- =====================================================
+         شريط التنقل العلوي (Header & Navigation)
+         ===================================================== -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">منصة التوثيق</div>
+            <ul>
+                <li><a href="../index.html">الرئيسية</a></li>
+                <li><a href="../index.html#features">الميزات</a></li>
+                <li><a href="../index.html#how-it-works">كيف يعمل</a></li>
+                <li><a href="login.html" class="btn-login">تسجيل الدخول</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- =====================================================
+         قسم التحقق من الشهادات (Verify Certificate Section)
+         ===================================================== -->
+    <section class="hero" style="padding: 3rem 2rem; min-height: auto;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">التحقق من الشهادات</h1>
+        <p style="margin-bottom: 2rem;">تحقق من صحة الشهادات الموثقة على البلوك تشين</p>
+    </section>
+
+    <!-- =====================================================
+         محتوى الصفحة
+         ===================================================== -->
+    <div class="dashboard-container">
+        <!-- نموذج البحث -->
+        <div class="form-container" style="max-width: 700px;">
+            <h2 class="section-title" style="margin-bottom: 2rem;">ابحث عن الشهادة</h2>
+
+            <form id="verifyForm">
+                <div class="alert alert-info" style="margin-bottom: 2rem;">
+                    <strong>ملاحظة:</strong> يمكنك البحث باستخدام معرّف الشهادة أو عنوان محفظة صاحب الشهادة
+                </div>
+
+                <div class="form-group">
+                    <label for="searchMethod">طريقة البحث</label>
+                    <select id="searchMethod" name="searchMethod" required>
+                        <option value="certificate-id">معرّف الشهادة</option>
+                        <option value="wallet-address">عنوان المحفظة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="searchInput">أدخل البيانات</label>
+                    <input type="text" id="searchInput" name="searchInput" placeholder="أدخل معرّف الشهادة أو عنوان المحفظة" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">البحث والتحقق</button>
+            </form>
+        </div>
+
+        <!-- نتائج البحث -->
+        <div id="resultsContainer" style="display: none; max-width: 700px; margin: 3rem auto;">
+            <h2 class="section-title">نتائج التحقق</h2>
+
+            <!-- حالة التحقق الناجحة -->
+            <div id="successResult" style="display: none;">
+                <div class="alert alert-success" style="margin-bottom: 2rem;">
+                    <strong>✓ تم التحقق بنجاح!</strong> الشهادة موثقة وأصلية
+                </div>
+
+                <div style="background: white; border-radius: 8px; box-shadow: var(--shadow); padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">تفاصيل الشهادة</h3>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div>
+                            <label style="color: #999; font-size: 0.9rem;">اسم الشهادة</label>
+                            <p id="certNameResult" style="color: var(--primary-color); font-weight: 600; margin: 0.5rem 0 0 0;">-</p>
+                        </div>
+                        <div>
+                            <label style="color: #999; font-size: 0.9rem;">الجهة المانحة</label>
+                            <p id="issuerResult" style="color: var(--primary-color); font-weight: 600; margin: 0.5rem 0 0 0;">-</p>
+                        </div>
+                        <div>
+                            <label style="color: #999; font-size: 0.9rem;">تاريخ الإصدار</label>
+                            <p id="issueDateResult" style="color: var(--primary-color); font-weight: 600; margin: 0.5rem 0 0 0;">-</p>
+                        </div>
+                        <div>
+                            <label style="color: #999; font-size: 0.9rem;">تاريخ التوثيق</label>
+                            <p id="verificationDateResult" style="color: var(--success-color); font-weight: 600; margin: 0.5rem 0 0 0;">-</p>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <label style="color: #999; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">معرّف البلوك تشين</label>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <code id="blockchainHashResult" style="flex: 1; color: var(--secondary-color); font-family: monospace; word-break: break-all; padding: 0.5rem;">-</code>
+                            <button type="button" class="btn btn-secondary" style="padding: 0.5rem 1rem; white-space: nowrap;" onclick="copyHash()">نسخ</button>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div>
+                            <label style="color: #999; font-size: 0.9rem;">رقم البلوك</label>
+                            <p id="blockNumberResult" style="color: var(--primary-color); font-weight: 600; margin: 0.5rem 0 0 0;">-</p>
+                        </div>
+                        <div>
+                            <label style="color: #999; font-size: 0.9rem;">الشبكة</label>
+                            <p id="networkResult" style="color: var(--primary-color); font-weight: 600; margin: 0.5rem 0 0 0;">Ethereum</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success">
+                    <strong>معلومات إضافية:</strong>
+                    <p style="margin-top: 0.5rem;">هذه الشهادة موثقة على البلوك تشين وقد تم التحقق منها من قبل الجهة المانحة المعتمدة. يمكنك الاعتماد على هذه الشهادة بكل ثقة.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
+                    <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="printCertificate()">🖨️ طباعة</button>
+                    <button type="button" class="btn btn-primary" style="width: 100%;" onclick="downloadCertificate()">⬇️ تحميل</button>
+                </div>
+            </div>
+
+            <!-- حالة التحقق الفاشلة -->
+            <div id="failureResult" style="display: none;">
+                <div class="alert alert-danger" style="margin-bottom: 2rem;">
+                    <strong>✗ فشل التحقق!</strong> لم يتم العثور على شهادة موثقة بهذه البيانات
+                </div>
+
+                <div style="background: white; border-radius: 8px; box-shadow: var(--shadow); padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">❌</div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">الشهادة غير موثقة</h3>
+                    <p style="color: #666; margin-bottom: 1.5rem;">تأكد من أن البيانات المدخلة صحيحة وحاول مرة أخرى.</p>
+                    <button type="button" class="btn btn-primary" style="width: 100%;" onclick="resetSearch()">بحث جديد</button>
+                </div>
+            </div>
+
+            <!-- حالة التحميل -->
+            <div id="loadingResult" style="display: none; text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 1rem;">⏳</div>
+                <p style="color: #666;">جاري البحث والتحقق من الشهادة...</p>
+            </div>
+        </div>
+
+        <!-- معلومات إضافية -->
+        <div style="max-width: 700px; margin: 3rem auto;">
+            <h2 class="section-title">معلومات مهمة</h2>
+
+            <div class="alert alert-info">
+                <strong>ما هو معرّف الشهادة؟</strong>
+                <p style="margin-top: 0.5rem;">معرّف الشهادة هو رمز فريد يتم إنشاؤه عند توثيق الشهادة على البلوك تشين. يمكنك الحصول عليه من صاحب الشهادة.</p>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>ما هو عنوان المحفظة؟</strong>
+                <p style="margin-top: 0.5rem;">عنوان المحفظة هو معرّف فريد لحساب صاحب الشهادة على البلوك تشين. يبدأ عادة بـ 0x متبوعاً بأحرف وأرقام.</p>
+            </div>
+
+            <h3 style="color: var(--primary-color); margin: 2rem 0 1rem 0;">الأسئلة الشائعة</h3>
+
+            <div style="background: white; border-radius: 8px; box-shadow: var(--shadow); overflow: hidden;">
+                <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-color);">
+                    <h4 style="color: var(--primary-color); margin: 0 0 0.5rem 0;">هل التحقق آمن؟</h4>
+                    <p style="margin: 0; color: #666;">نعم تماماً. التحقق يتم مباشرة من البلوك تشين وهو آمن جداً.</p>
+                </div>
+                <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-color);">
+                    <h4 style="color: var(--primary-color); margin: 0 0 0.5rem 0;">كم يستغرق التحقق؟</h4>
+                    <p style="margin: 0; color: #666;">التحقق يتم فوراً. قد يستغرق بضع ثوانٍ فقط.</p>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h4 style="color: var(--primary-color); margin: 0 0 0.5rem 0;">هل يمكن تزوير الشهادات؟</h4>
+                    <p style="margin: 0; color: #666;">لا. البلوك تشين يجعل من المستحيل تقريباً تزوير الشهادات.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         التذييل (Footer)
+         ===================================================== -->
+    <footer style="margin-top: 5rem;">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>عن المنصة</h4>
+                <p>منصة توثيق الشهادات هي منصة آمنة وموثوقة تستخدم تقنية البلوك تشين.</p>
+            </div>
+            <div class="footer-section">
+                <h4>الروابط السريعة</h4>
+                <ul>
+                    <li><a href="../index.html">الرئيسية</a></li>
+                    <li><a href="../index.html#features">الميزات</a></li>
+                    <li><a href="login.html">تسجيل الدخول</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>السياسات</h4>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="mailto:info@certificate.com">البريد الإلكتروني</a></li>
+                    <li><a href="tel:+966123456789">الهاتف</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 منصة توثيق الشهادات. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // بيانات تجريبية للشهادات الموثقة
+        const verifiedCertificates = {
+            'CERT-001': {
+                certName: 'شهادة البكالوريوس في علوم الحاسب',
+                issuer: 'جامعة الملك سعود',
+                issueDate: '2023-06-15',
+                verificationDate: '2024-01-10',
+                blockchainHash: '0x1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t',
+                blockNumber: 18456789,
+                walletAddress: '0x742d35Cc6634C0532925a3b844Bc9e7595f42D1'
+            },
+            'CERT-002': {
+                certName: 'شهادة الماجستير في الذكاء الاصطناعي',
+                issuer: 'جامعة الملك عبدالعزيز',
+                issueDate: '2024-01-10',
+                verificationDate: '2024-02-15',
+                blockchainHash: '0x2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u',
+                blockNumber: 18567890,
+                walletAddress: '0x8ba1f109551bD432803012645Ac136ddd64DBA72'
+            },
+            'CERT-003': {
+                certName: 'شهادة دورة تطوير الويب',
+                issuer: 'أكاديمية البرمجة',
+                issueDate: '2024-03-20',
+                verificationDate: '2024-03-25',
+                blockchainHash: '0x3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2v',
+                blockNumber: 18678901,
+                walletAddress: '0x9Ac64Cc6634C0532925a3b844Bc9e7595f42D1'
+            }
+        };
+
+        // التعامل مع إرسال نموذج البحث
+        document.getElementById('verifyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const searchMethod = document.getElementById('searchMethod').value;
+            const searchInput = document.getElementById('searchInput').value.trim();
+
+            // إظهار حالة التحميل
+            document.getElementById('resultsContainer').style.display = 'block';
+            document.getElementById('successResult').style.display = 'none';
+            document.getElementById('failureResult').style.display = 'none';
+            document.getElementById('loadingResult').style.display = 'block';
+
+            // محاكاة التحقق من البلوك تشين
+            setTimeout(() => {
+                let certificate = null;
+
+                if (searchMethod === 'certificate-id') {
+                    certificate = verifiedCertificates[searchInput];
+                } else if (searchMethod === 'wallet-address') {
+                    // البحث عن الشهادة باستخدام عنوان المحفظة
+                    for (let certId in verifiedCertificates) {
+                        if (verifiedCertificates[certId].walletAddress === searchInput) {
+                            certificate = verifiedCertificates[certId];
+                            break;
+                        }
+                    }
+                }
+
+                document.getElementById('loadingResult').style.display = 'none';
+
+                if (certificate) {
+                    // عرض نتائج التحقق الناجحة
+                    displaySuccessResult(certificate);
+                } else {
+                    // عرض نتائج التحقق الفاشلة
+                    document.getElementById('failureResult').style.display = 'block';
+                }
+            }, 2000);
+        });
+
+        function displaySuccessResult(certificate) {
+            document.getElementById('successResult').style.display = 'block';
+            document.getElementById('certNameResult').textContent = certificate.certName;
+            document.getElementById('issuerResult').textContent = certificate.issuer;
+            document.getElementById('issueDateResult').textContent = new Date(certificate.issueDate).toLocaleDateString('ar-SA');
+            document.getElementById('verificationDateResult').textContent = new Date(certificate.verificationDate).toLocaleDateString('ar-SA');
+            document.getElementById('blockchainHashResult').textContent = certificate.blockchainHash;
+            document.getElementById('blockNumberResult').textContent = certificate.blockNumber.toLocaleString('ar-SA');
+        }
+
+        function copyHash() {
+            const hash = document.getElementById('blockchainHashResult').textContent;
+            navigator.clipboard.writeText(hash).then(() => {
+                alert('تم نسخ معرّف البلوك تشين!');
+            });
+        }
+
+        function printCertificate() {
+            window.print();
+        }
+
+        function downloadCertificate() {
+            const certName = document.getElementById('certNameResult').textContent;
+            const content = `
+منصة توثيق الشهادات
+====================
+
+اسم الشهادة: ${certName}
+الجهة المانحة: ${document.getElementById('issuerResult').textContent}
+تاريخ الإصدار: ${document.getElementById('issueDateResult').textContent}
+تاريخ التوثيق: ${document.getElementById('verificationDateResult').textContent}
+
+معرّف البلوك تشين:
+${document.getElementById('blockchainHashResult').textContent}
+
+رقم البلوك: ${document.getElementById('blockNumberResult').textContent}
+
+تم التحقق من صحة هذه الشهادة على البلوك تشين.
+            `;
+
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(content));
+            element.setAttribute('download', 'certificate-verification.txt');
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        function resetSearch() {
+            document.getElementById('verifyForm').reset();
+            document.getElementById('resultsContainer').style.display = 'none';
+            document.getElementById('searchInput').focus();
+        }
+    </script>
+</body>
+</html>
